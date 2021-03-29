@@ -1,1 +1,1 @@
-worker: python Latin - Krill bot.py
+worker: python LatinKrill.py
