@@ -51,9 +51,9 @@ def start(update,context):
     f = open('ID.txt','r')
     a = f.read()
 
-    i2_l=a.split(';')
-    i2_l.pop(0)
-    i2_l = list(set(i2_l))
+    i_l=a.split(';')
+    i_l.pop(0)
+    i_l = list(set(i_l))
     f.close()
 
     f2 = open('id2.txt', 'a')
@@ -63,13 +63,15 @@ def start(update,context):
     f2 = open('id2.txt','r')
     b = f2.read()
 
-    i_l=b.split(';')
-    i_l.pop(0)
-    i_l = list(set(i_l))
+    i2_l=b.split(';')
+    i2_l.pop(0)
+    i2_l = list(set(i2_l))
     f2.close()
 
 
 def inline_ans(update,context):
+    query = update.callback_query
+    query.message.delete()
     if query.data=='ha1':
 
         for i in i2_l:
@@ -124,17 +126,21 @@ def translate(update,context):
     msg = update.message.text
     if msg=='Statistics' and update.message.from_user.id==0:
 
-        update.message.reply_text(f"Number of users = {len(set(i_l))}",reply_markup=buttons_for_admin)
+        update.message.reply_text(f"Number of users = {len(set(i2_l))}",reply_markup=buttons_for_admin)
 
 
     elif msg =='Show users' and update.message.from_user.id == 0:
         try:
-            update.message.reply_text(list(set(i2_l)))
+            update.message.reply_text(list(set(i_l)))
         except:
             msg2 = list(set(i_l))
             a = len(msg2)//2
             update.message.reply_text(msg2[:a],reply_markup=buttons_for_admin)
             update.message.reply_text(msg2[a:],reply_markup=buttons_for_admin)
+    elif  msg[:3]=='rbt' and update.message.from_user.id==0:
+        global r_text
+        r_text = msg[4:]
+        update.message.reply_text(r_text,reply_markup=InlineKeyboardMarkup(buttons_text))
     else:
         msg_l = msg.split(' ')
         a = ' '
@@ -168,12 +174,8 @@ def receive_photo(update,context):
         text = 'Sorry, I don\'t understand your message, please press <<Information>> button'
         text2 =  'Kechirasiz, men sizning xabaringizni tushunmayapman, iltimos <<Information>> tugmasini bosing'
         text3='Извините, я не понимаю ваше сообщение, нажмите кнопку <<Information>>'
-        if lan == 'uz':
-            update.message.reply_text(text2)
-        elif lan =='en':
-            update.message.reply_text(text)
-        elif lan =='ru':
-            update.message.reply_text(text3)
+        
+        update.message.reply_text(text2)
 
 def receive_video(update,context):
 
@@ -189,12 +191,8 @@ def receive_video(update,context):
         text = 'Sorry, I don\'t understand your message, please press <<Information>> button'
         text2 =  'Kechirasiz, men sizning xabaringizni tushunmayapman, iltimos <<Information>> tugmasini bosing'
         text3='Извините, я не понимаю ваше сообщение, нажмите кнопку <<Information>>'
-        if lan == 'uz':
-            update.message.reply_text(text2)
-        elif lan =='en':
-            update.message.reply_text(text)
-        elif lan =='ru':
-            update.message.reply_text(text3)
+        
+        update.message.reply_text(text2)
 def receive_audio(update,context):
 
 
@@ -210,14 +208,9 @@ def receive_audio(update,context):
         text = 'Sorry, I don\'t understand your message, please press <<Information>> button'
         text2 =  'Kechirasiz, men sizning xabaringizni tushunmayapman, iltimos <<Information>> tugmasini bosing'
         text3='Извините, я не понимаю ваше сообщение, нажмите кнопку <<Information>>'
-        if lan == 'uz':
-            update.message.reply_text(text2)
-        elif lan =='en':
-            update.message.reply_text(text)
-        elif lan =='ru':
-            update.message.reply_text(text3)
-
-
+        
+        update.message.reply_text(text2)
+        
 updater = Updater('REMOVED_BOT_TOKEN')
 
 updater.dispatcher.add_handler(CommandHandler('start',start))
