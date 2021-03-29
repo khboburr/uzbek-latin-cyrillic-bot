@@ -1,2 +1,2 @@
-worker: python LatinKrill.py,tar.py
+worker: python LatinKrill.py
 
