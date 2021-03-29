@@ -1,5 +1,5 @@
 from telegram.ext import Updater, CommandHandler, CallbackContext,CallbackQueryHandler, MessageHandler, Filters
-from transliterate import to_cyrillic, to_latin
+from tar import to_cyrillic, to_latin
 from telegram import ReplyKeyboardMarkup, InlineKeyboardMarkup, InlineKeyboardButton
 
 
