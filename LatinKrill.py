@@ -157,8 +157,8 @@ def translate(update,context):
                 update.message.reply_text(a,reply_markup=buttons_for_admin)
             else:
                 update.message.reply_text(a)
-    except:
-        update.message.reply_text('ERORR')
+        except:
+            update.message.reply_text('ERORR')
 
 def receive_photo(update,context):
 
