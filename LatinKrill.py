@@ -142,21 +142,23 @@ def translate(update,context):
         r_text = msg[4:]
         update.message.reply_text(r_text,reply_markup=InlineKeyboardMarkup(buttons_text))
     else:
-        msg_l = msg.split(' ')
-        a = ' '
-        for i in msg_l:
-            if i.isascii():
-                m = to_cyrillic(i)
-                a += ' ' + m
-            else:
-                m = to_latin(i)    
-                a += ' ' + m
+        try:
+            msg_l = msg.split(' ')
+            a = ' '
+            for i in msg_l:
+                if i.isascii():
+                    m = to_cyrillic(i)
+                    a += ' ' + m
+                else:
+                    m = to_latin(i)    
+                    a += ' ' + m
     
-        if update.message.from_user.id == 0:
-            update.message.reply_text(a,reply_markup=buttons_for_admin)
-        else:
-            update.message.reply_text(a)
-
+            if update.message.from_user.id == 0:
+                update.message.reply_text(a,reply_markup=buttons_for_admin)
+            else:
+                update.message.reply_text(a)
+    except:
+        update.message.reply_text('ERORR')
 
 def receive_photo(update,context):
 
