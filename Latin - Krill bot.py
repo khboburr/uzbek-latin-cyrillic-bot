@@ -5,16 +5,6 @@ from telegram import ReplyKeyboardMarkup, InlineKeyboardMarkup, InlineKeyboardBu
 
 buttons_for_admin=ReplyKeyboardMarkup([['Statistics'],['Show users']],resize_keyboard=True)
 
-
-
-buttons2 = [
-    [
-        InlineKeyboardButton('🇺🇿Uzbek🇺🇿',callback_data='uz'),
-        InlineKeyboardButton('🇬🇧English🇬🇧',callback_data='en'),
-        InlineKeyboardButton('🇷🇺Russia🇷🇺',callback_data='ru')
-    ]
-]
-
 buttons_photo=[
     [
         InlineKeyboardButton('Jo\'natish',callback_data='ha1'),
@@ -47,6 +37,7 @@ i2_l = []
 
 def start(update,context):
     global i_l
+    global i2_l
     text = f'Salom, {update.message.from_user.name},matnlarni LATIN-KRILL, KRILL-LATIN ga o\'girib beruvchi botimizga xush kelibsiz, matningizni yuboring. \n\n bot egasi: @bobur_khamzayev'
     if update.message.from_user.id == 0:
         update.message.reply_text(text,reply_markup=buttons_for_admin)
@@ -60,9 +51,9 @@ def start(update,context):
     f = open('ID.txt','r')
     a = f.read()
 
-    i_l=a.split(';')
-    i_l.pop(0)
-    i_l = list(set(i_l))
+    i2_l=a.split(';')
+    i2_l.pop(0)
+    i2_l = list(set(i2_l))
     f.close()
 
     f2 = open('id2.txt', 'a')
@@ -72,9 +63,9 @@ def start(update,context):
     f2 = open('id2.txt','r')
     b = f2.read()
 
-    i2_l=b.split(';')
-    i2_l.pop(0)
-    i2_l = list(set(i2_l))
+    i_l=b.split(';')
+    i_l.pop(0)
+    i_l = list(set(i_l))
     f2.close()
 
 
